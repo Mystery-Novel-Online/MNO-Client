@@ -3315,16 +3315,19 @@ void Courtroom::onOutfitChanged(int outfitIndex)
     return;
   }
   int trueOutfitIndex = outfitIndex -1;
-  if(engine::actor::user::retrieve() == nullptr) {
+
+  rolechat::actor::IActorData *actor = engine::actor::user::retrieve();
+
+  if(!actor) {
     return;
   }
   pLayersPanel->clearGlobals();
 
   if(trueOutfitIndex == -1) {
-    engine::actor::user::retrieve()->switchOutfit("<All>");
+    actor->switchOutfit("<All>");
   }
-  else if(engine::actor::user::retrieve()->outfitNames().size() > trueOutfitIndex && trueOutfitIndex != -1) {
-    engine::actor::user::retrieve()->switchOutfit(engine::actor::user::retrieve()->outfitNames()[trueOutfitIndex]);
+  else if(actor->outfitNames().size() > trueOutfitIndex && trueOutfitIndex != -1) {
+    actor->switchOutfit(actor->outfitNames()[trueOutfitIndex]);
   }
 
   ui_emotes->refreshSelection(false);
@@ -3333,28 +3336,16 @@ void Courtroom::onOutfitChanged(int outfitIndex)
   ui_emotes->outfitChange();
 
 
-  rolechat::actor::IActorData *actor = engine::actor::user::retrieve();
-
-  if(!actor->scalingPresets().empty() && trueOutfitIndex != -1) {
-    for(int i = 0; i < actor->scalingPresets().size(); ++i) {
-      rolechat::actor::ActorScalingPreset preset = actor->scalingPresets().at(i);
-      if(preset.name == actor->outfitNames()[trueOutfitIndex]) {
-        horizontalAlign = preset.horizontalAlign;
-        ui_slider_scale->setValue(preset.scale);
-        ui_slider_vertical_axis->setValue(preset.verticalAlign);
-      }
-    }
-  }
 
   const QString l_chr_name = get_character_ini();
-  const QString l_showname = QString::fromStdString(engine::actor::user::retrieve()->showname());
+  const QString l_showname = QString::fromStdString(actor->showname());
   const QString l_final_showname = l_showname.trimmed().isEmpty() ? l_chr_name : l_showname;
 
   ao_config->set_showname_placeholder(l_final_showname);
   QStringList l_content{l_chr_name, l_final_showname};
 
   if(network::metadata::VNServerInformation::featureSupported("outfits")) {
-    l_content.append(QString::fromStdString(engine::actor::user::retrieve()->outfit()));
+    l_content.append(QString::fromStdString(actor->outfit()));
   }
 
   if(network::metadata::VNServerInformation::featureSupported("mnn_init")) {
