@@ -923,7 +923,7 @@ void Courtroom::OnPlayerOffsetsChanged(int value)
 
   static double lastScale = 0.0f;
 
-  targetCharacter->setHorizontalOffset(ui_slider_horizontal_axis->value() + horizontalAlign);
+  targetCharacter->setHorizontalOffset(ui_slider_horizontal_axis->value() + horizontalAlign + selectedEmoteAlign);
 
   if(lastScale != playerScale) {
     if(targetCharacter->is_running()) {
@@ -1088,13 +1088,14 @@ void Courtroom::on_ic_message_return_pressed()
   packet_contents.append(QString::number(ui_hide_character->isChecked()));
 
   if(network::metadata::VNServerInformation::featureSupported("outfits")) {
+    selectedEmoteAlign = l_emote.scalingSettings.horizontalAlign;
     if(l_emote.ignore_offsets) {
-      packet_contents.append(QString::number(500 + horizontalAlign));
+      packet_contents.append(QString::number(500 + horizontalAlign + selectedEmoteAlign));
       packet_contents.append(QString::number(0));
       packet_contents.append(QString::number(1000));
     }
     else {
-      packet_contents.append(QString::number(ui_slider_horizontal_axis->value() + horizontalAlign));
+      packet_contents.append(QString::number(ui_slider_horizontal_axis->value() + horizontalAlign + selectedEmoteAlign));
       packet_contents.append(QString::number(ui_slider_vertical_axis->value()));
       packet_contents.append(QString::number(ui_slider_scale->value()));
     }
