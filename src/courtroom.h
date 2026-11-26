@@ -246,7 +246,7 @@ public:
 
   QHash<QString, QWidget *> widget_names;
   int horizontalAlign = 0;
-  int selectedEmoteAlign = 0;
+  actor::ActorScalingPreset m_selectedEmoteScaling = {};
 
   void SetChatboxFocus();
   QStringList currentIniswapList = {"Default"};

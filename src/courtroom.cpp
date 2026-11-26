@@ -912,18 +912,22 @@ void Courtroom::OnPlayerOffsetsChanged(int value)
     }
   }
 
-  double playerScale = (double)ui_slider_scale->value() / 1000.0f;
+
+  float scale = m_selectedEmoteScaling.scale / 1000.0f;
+  int adjustedScale = ui_slider_scale->value() * scale;
+
+  double playerScale = (double)adjustedScale / 1000.0f;
   if(!target.has_value()) {
     return;
   }
 
   DRCharacterMovie* targetCharacter = target.value();
 
-  targetCharacter->setVerticalOffset(ui_slider_vertical_axis->value());
+  targetCharacter->setVerticalOffset(ui_slider_vertical_axis->value() + m_selectedEmoteScaling.verticalAlign);
 
   static double lastScale = 0.0f;
 
-  targetCharacter->setHorizontalOffset(ui_slider_horizontal_axis->value() + horizontalAlign + selectedEmoteAlign);
+  targetCharacter->setHorizontalOffset(ui_slider_horizontal_axis->value() + horizontalAlign + m_selectedEmoteScaling.horizontalAlign);
 
   if(lastScale != playerScale) {
     if(targetCharacter->is_running()) {
@@ -1088,16 +1092,17 @@ void Courtroom::on_ic_message_return_pressed()
   packet_contents.append(QString::number(ui_hide_character->isChecked()));
 
   if(network::metadata::VNServerInformation::featureSupported("outfits")) {
-    selectedEmoteAlign = l_emote.scalingSettings.horizontalAlign;
+    m_selectedEmoteScaling = l_emote.scalingSettings;
     if(l_emote.ignore_offsets) {
-      packet_contents.append(QString::number(500 + horizontalAlign + selectedEmoteAlign));
+      packet_contents.append(QString::number(500 + horizontalAlign + m_selectedEmoteScaling.horizontalAlign));
       packet_contents.append(QString::number(0));
       packet_contents.append(QString::number(1000));
     }
     else {
-      packet_contents.append(QString::number(ui_slider_horizontal_axis->value() + horizontalAlign + selectedEmoteAlign));
-      packet_contents.append(QString::number(ui_slider_vertical_axis->value()));
-      packet_contents.append(QString::number(ui_slider_scale->value()));
+      packet_contents.append(QString::number(ui_slider_horizontal_axis->value() + horizontalAlign + m_selectedEmoteScaling.horizontalAlign));
+      packet_contents.append(QString::number(ui_slider_vertical_axis->value() + m_selectedEmoteScaling.verticalAlign));
+      float scale = m_selectedEmoteScaling.scale / 1000.0f;
+      packet_contents.append(QString::number((int)(ui_slider_scale->value() * scale)));
     }
   }
 
