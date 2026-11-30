@@ -319,7 +319,7 @@ void AOConfigPrivate::save_file()
   cfg.setValue("default_blip", blip_volume);
   cfg.setValue("blip_ignore_suppression", blip_ignore_suppression);
   cfg.setValue("default_ambience", ambience_volume);
-  cfg.setValue("ambience_ignore_suppresion", ambience_ignore_suppression);
+  cfg.setValue("ambience_ignore_suppression", ambience_ignore_suppression);
   cfg.setValue("punctuation_delay", punctuation_delay);
   cfg.setValue("theme_resize", config::ConfigUserSettings::floatValue("resize", 1.0f));
   cfg.setValue("fade_duration", fade_duration);

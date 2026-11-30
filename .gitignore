@@ -21,3 +21,4 @@ bin/*.pdb
 3rd/**/*.lib
 3rd/**/*.cpp
 /site
+/bin
