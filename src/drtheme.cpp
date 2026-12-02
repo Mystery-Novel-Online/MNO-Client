@@ -235,7 +235,9 @@ QString DRTheme::get_widget_font_string_setting(QString p_identifier, QString p_
   }
 
   ThemeSceneType sceneType = ThemeSceneType::SceneType_Courtroom;
-  if(p_scene == LOBBY_FONTS_INI) sceneType = ThemeSceneType::SceneType_ServerSelect;
+  if(p_scene == LOBBY_FONTS_INI) {
+    sceneType = ThemeSceneType::SceneType_ServerSelect;
+  }
   return LegacyThemeManager::get().mCurrentThemeReader.GetFontData(sceneType, p_identifier).align;
 }
 

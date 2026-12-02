@@ -436,16 +436,16 @@ void Lobby::update_widgets()
   }
 
   ui_server_list->setStyleSheet("background-color: rgba(0, 0, 0, 0);"
-                                "font: bold;");
+                                "font-weight: bold;");
 
   ui_server_list->setStyleSheet("background-color: rgba(0, 0, 0, 0);"
-                                "font: bold;");
+                                "font-weight: bold;");
 
-  ui_player_count->setStyleSheet("font: bold;"
+  ui_player_count->setStyleSheet("font-weight: bold;"
                                  "color: white;"
                                  "qproperty-alignment: AlignCenter;");
 
-  ui_page_count->setStyleSheet("font: bold;"
+  ui_page_count->setStyleSheet("font-weight: bold;"
                                  "color: white;"
                                  "qproperty-alignment: AlignCenter;");
 

@@ -50,11 +50,16 @@ void set_text_alignment(QWidget *p_widget, QString p_identifier, QString p_ini_f
 void set_font(QWidget *p_widget, QString p_identifier, QString ini_file, AOApplication *ao_app)
 {
 
-  if(ao_app == nullptr) ao_app = AOApplication::getInstance();
+  if(ao_app == nullptr) {
+    ao_app = AOApplication::getInstance();
+  }
   ThemeSceneType l_scene = ThemeSceneType::SceneType_ServerSelect;
-  if(ini_file == COURTROOM_FONTS_INI) l_scene = ThemeSceneType::SceneType_Courtroom;
-  else if(ini_file == VIEWPORT_FONTS_INI) l_scene = ThemeSceneType::SceneType_Viewport;
-
+  if(ini_file == COURTROOM_FONTS_INI) {
+    l_scene = ThemeSceneType::SceneType_Courtroom;
+  }
+  else if(ini_file == VIEWPORT_FONTS_INI) {
+    l_scene = ThemeSceneType::SceneType_Viewport;
+  }
 
   QString class_name = p_widget->metaObject()->className();
 
@@ -107,9 +112,12 @@ void set_font(QWidget *p_widget, QString p_identifier, QString ini_file, AOAppli
 
   p_widget->setFont(l_font);
 
-  QString style_sheet_string = class_name + " { " + "background-color: rgba(0, 0, 0, 0);\n" +
-                               "color: " + l_font_color.name(QColor::HexArgb) + ";\n" + (is_bold ? "font: bold;" : "") +
-                               "}";
+  QString style_sheet_string = QString("%1 { background-color: rgba(0, 0, 0, 0); color: %2; font-family: \"%3\"; font-size: %4pt; %5 }")
+                                   .arg(class_name)
+                                   .arg(l_font_color.name(QColor::HexArgb))
+                                   .arg(font_name)
+                                   .arg(f_weight)
+                                   .arg(is_bold ? "font-weight: bold;" : "");
   p_widget->setStyleSheet(style_sheet_string);
 }
 
@@ -227,7 +235,7 @@ void setThemeFont(QWidget *widget, const widgetFontStruct& font_data)
   widget->setFont(l_font);
 
   QString style_sheet_string = class_name + " { " + "background-color: rgba(0, 0, 0, 0);\n" +
-                               "color: " + QColor(font_data.color).name(QColor::HexArgb) + ";\n" + (font_data.bold ? "font: bold;" : "") +
+                               "color: " + QColor(font_data.color).name(QColor::HexArgb) + ";\n" + (font_data.bold ? "font-weight: bold;" : "") +
                                "}";
   widget->setStyleSheet(style_sheet_string);
 }
