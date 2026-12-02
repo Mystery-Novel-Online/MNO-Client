@@ -86,7 +86,8 @@ int ButtonMaker::findEmote(const ActorEmote &emote) const
 void ButtonMaker::displayEmote(const ActorEmote &emote)
 {
   m_CharacterSprite->play_idle(QString::fromStdString(emote.character), QString::fromStdString(emote.dialog));
-  m_CharacterSprite->setVerticalOffset(courtroom::sliders::getValue("vertical_offset"));
+  m_CharacterSprite->setVerticalOffset(courtroom::sliders::getValue("vertical_offset") + emote.scalingSettings.verticalAlign);
+  m_CharacterSprite->setHorizontalOffset(courtroom::sliders::getValue("pair_offset") + emote.scalingSettings.horizontalAlign);
 
   QStringList layers;
   for(const ActorLayer &layer : emote.emoteOverlays)
@@ -96,7 +97,15 @@ void ButtonMaker::displayEmote(const ActorEmote &emote)
   }
 
   m_CharacterSprite->processOverlays(engine::system::encoding::text::EncodeBase64(layers), QString::fromStdString(emote.character), QString::fromStdString(emote.dialog), QString::fromStdString(emote.outfitName));
-  m_CharacterSprite->start(engine::actor::user::retrieve()->scalingMode(), (double)courtroom::sliders::getValue("scale_offset") / 1000.0f);
+
+
+  float scale = emote.scalingSettings.scale / 1000.0f;
+  float adjustedScale = courtroom::sliders::getValue("scale_offset") * scale;
+
+  qDebug() << adjustedScale;
+  qDebug() << scale;
+
+  m_CharacterSprite->start(engine::actor::user::retrieve()->scalingMode(), adjustedScale / 1000.0f);
 }
 
 void ButtonMaker::nextEmote()
