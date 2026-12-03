@@ -3,7 +3,7 @@
 #include "aoconfig.h"
 #include "drmediatester.h"
 #include "lobby.h"
-#include "version.h"
+#include "core/version.h"
 #include <rolechat/util/FileSystem.h>
 #include "system/user_database.h"
 #include <rolechat-lib/src/rolechat/userdata/TemporaryDB.h>

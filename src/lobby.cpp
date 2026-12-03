@@ -10,7 +10,7 @@
 #include "drtheme.h"
 #include "modules/managers/scene_manager.h"
 #include "theme.h"
-#include "version.h"
+#include "core/version.h"
 
 #include "fs/fs_reading.h"
 #include "interface/lobby_layout.h"
@@ -47,7 +47,7 @@ Lobby::Lobby(AOApplication *p_ao_app) : SceneWidget(ThemeSceneType::SceneType_Se
   ao_config = new AOConfig(this);
   m_master_client = new DRMasterClient(this);
 
-  setWindowTitle("Mystery Novel Network (" + get_version_string() + ")");
+  setWindowTitle("Mystery Novel Network (" + mnn::core::versionString() + ")");
   Layout::ServerSelect::AssignLobby(this, ao_app);
 
   ui_background = createWidget<AOImageDisplay>("lobby");
@@ -425,7 +425,7 @@ void Lobby::update_widgets()
   ui_favorite_server_filter->set_image(m_server_filter == ServerFilter::FavoriteOnly ? "favorites_selected.png" : "favorites.png");
   ui_favorite_server_filter->setParent(serverTabPanel);
 
-  ui_version->setText("Version: " + get_version_string());
+  ui_version->setText("Version: " + mnn::core::versionString());
 
   ui_config_panel->set_image_and_text("lobby_config_panel.png", "Config");
   if(ui_config_panel->isHidden() || ui_config_panel->size().isEmpty())
@@ -965,20 +965,20 @@ void Lobby::favorite_toggle(int id)
 void Lobby::on_connect_released()
 {
   SceneManager::get().clearPlayerDataList();
-  const VersionStatus l_status = ao_app->get_server_client_version_status();
-  if(l_status != VersionStatus::Ok)
+  const mnn::core::VersionStatus l_status = ao_app->get_server_client_version_status();
+  if(l_status != mnn::core::VersionStatus::Ok)
   {
     QString l_reason;
     switch (l_status)
     {
-    case VersionStatus::NotCompatible:
+    case mnn::core::VersionStatus::NotCompatible:
       l_reason = "The server did not report any client version.";
       break;
-    case VersionStatus::ServerOutdated:
-      l_reason = QString("The server is outdated.<br />(Server version: <b>%1</b>, expected version: <b>%2</b>)").arg(ao_app->get_server_client_version().to_string(), get_version_number().to_string());
+    case mnn::core::VersionStatus::ServerOutdated:
+      l_reason = QString("The server is outdated.<br />(Server version: <b>%1</b>, expected version: <b>%2</b>)").arg(ao_app->get_server_client_version().toString(), mnn::core::clientVersion().toString());
       break;
-    case VersionStatus::ClientOutdated:
-      l_reason = QString("Your client is outdated.<br />(Client version: <b>%1</b>, expected version: <b>%2</b>)").arg(get_version_number().to_string(), ao_app->get_server_client_version().to_string());
+    case mnn::core::VersionStatus::ClientOutdated:
+      l_reason = QString("Your client is outdated.<br />(Client version: <b>%1</b>, expected version: <b>%2</b>)").arg(mnn::core::clientVersion().toString(), ao_app->get_server_client_version().toString());
       break;
     default:
       break;

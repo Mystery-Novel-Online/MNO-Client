@@ -17,6 +17,8 @@ class Lobby;
 
 #include <optional>
 
+#include <core/version.h>
+
 class AOApplication : public QApplication
 {
   Q_OBJECT
@@ -54,8 +56,8 @@ public:
 
   DRTheme *current_theme = nullptr;
 
-  VersionNumber get_server_client_version() const;
-  VersionStatus get_server_client_version_status() const;
+  mnn::core::VersionNumber get_server_client_version() const;
+  mnn::core::VersionStatus get_server_client_version_status() const;
 
   ///////////////////////////////////////////
 
@@ -197,8 +199,8 @@ private:
 
   ///////////////server metadata////////////////
 
-  VersionNumber m_server_client_version;
-  VersionStatus m_server_client_version_status = VersionStatus::Ok;
+  mnn::core::VersionNumber m_server_client_version;
+  mnn::core::VersionStatus m_server_client_version_status = mnn::core::VersionStatus::Ok;
 
   ///////////////loading info///////////////////
   QString m_server_software;

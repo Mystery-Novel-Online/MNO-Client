@@ -8,7 +8,7 @@
 #include "drserversocket.h"
 #include "hardware_functions.h"
 #include "lobby.h"
-#include "version.h"
+#include "core/version.h"
 #include "fs/fs_reading.h"
 #include "network/metadata/server_metadata.h"
 #include "network/metadata/area_metadata.h"
@@ -26,8 +26,6 @@
 #include <networking/NetworkTraffic.h>
 
 using namespace engine::system;
-
-static int s_lastMessageId = -1;
 
 void AOApplication::connect_to_server(const DRServerInfo& p_server)
 {
@@ -121,17 +119,14 @@ void AOApplication::_p_handle_server_packet(DRPacket p_packet)
     if(l_content.size() == 0)
       return;
 
-    s_lastMessageId = -1;
-    m_server_client_version = VersionNumber();
-    m_server_client_version_status = VersionStatus::NotCompatible;
+    m_server_client_version = mnn::core::VersionNumber();
+    m_server_client_version_status = mnn::core::VersionStatus::NotCompatible;
 
     if(l_content.size() < 2)
     {
       send_server_packet(DRPacket("HI", {get_hdid()}));
       return;
     }
-
-    s_lastMessageId = l_content.at(1).toInt();
 
     if(l_content.size() < 3)
     {
@@ -192,11 +187,12 @@ void AOApplication::_p_handle_server_packet(DRPacket p_packet)
     user::setClientId(l_content.at(0).toInt());
     m_server_software = l_content.at(1);
 
-
-    int versionBase = s_lastMessageId == -1 ? 0 : s_lastMessageId;
-
-    if(network::metadata::VNServerInformation::featureSupported("mnn_init")) send_server_packet(DRPacket("ID", {"MNN", get_version_string(versionBase)}));
-    else  send_server_packet(DRPacket("ID", {"DRO", "1.9.0"}));
+    if(network::metadata::VNServerInformation::featureSupported("mnn_init")) {
+      send_server_packet(DRPacket("ID", {"MNN", mnn::core::versionString()}));
+    }
+    else  {
+      send_server_packet(DRPacket("ID", {"DRO", "1.9.0"}));
+    }
 
   }
   else if(l_header == "FL")
@@ -216,22 +212,21 @@ void AOApplication::_p_handle_server_packet(DRPacket p_packet)
     if(l_content.size() < 3)
       return;
 
-    m_server_client_version = VersionNumber(l_content.at(0).toInt(), l_content.at(1).toInt(), l_content.at(2).toInt());
-    const VersionNumber l_client_version = get_version_number();
+    m_server_client_version = {l_content.at(0).toInt(), l_content.at(1).toInt(), l_content.at(2).toInt()};
+    const mnn::core::VersionNumber l_client_version = mnn::core::clientVersion();
     if(l_client_version == m_server_client_version)
     {
-      m_server_client_version_status = VersionStatus::Ok;
+      m_server_client_version_status = mnn::core::VersionStatus::Ok;
     }
     else if(l_client_version < m_server_client_version)
     {
-      m_server_client_version_status = VersionStatus::ClientOutdated;
+      m_server_client_version_status = mnn::core::VersionStatus::ClientOutdated;
     }
     else if(l_client_version > m_server_client_version)
     {
-      m_server_client_version_status = VersionStatus::ServerOutdated;
+      m_server_client_version_status = mnn::core::VersionStatus::ServerOutdated;
     }
 
-    user::setIncomingId(s_lastMessageId);
   }
   else if(l_header == "PN")
   {
@@ -264,7 +259,7 @@ void AOApplication::_p_handle_server_packet(DRPacket p_packet)
     construct_courtroom();
 
     DRServerInfo l_current_server = m_lobby->get_selected_server();
-    QString l_window_title = "Mystery Novel Network (" + get_version_string() + ")";
+    QString l_window_title = "Mystery Novel Network (" + mnn::core::versionString() + ")";
     engine::system::ConfigManager::retrieveTab<ConfigTabDiscord>("Discord")->setServerText(l_current_server.name);
     if(!l_current_server.name.isEmpty())
     {

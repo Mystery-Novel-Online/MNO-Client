@@ -4,7 +4,7 @@
 #include "aoconfig.h"
 #include "aoguiloader.h"
 
-#include "version.h"
+#include "core/version.h"
 
 #include <modules/theme/legacythememanager.h>
 
@@ -393,7 +393,7 @@ AOConfigPanel::AOConfigPanel(AOApplication *p_ao_app, QWidget *p_parent)
   on_manual_gamemode_selection_changed(config::ConfigUserSettings::booleanValue("manual_gamemode"));
   on_manual_timeofday_selection_changed(config::ConfigUserSettings::booleanValue("manual_timeofday"));
 
-  ui_about->setText(build_about_message());
+  ui_about->setText(mnn::core::aboutHtml());
 }
 
 void AOConfigPanel::showEvent(QShowEvent *event)

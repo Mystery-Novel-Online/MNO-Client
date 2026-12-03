@@ -8,7 +8,7 @@
 #include "lobby.h"
 #include "theme.h"
 #include "drtheme.h"
-#include "version.h"
+#include "core/version.h"
 
 #include "system/localization.h"
 #include "fs/fs_reading.h"
@@ -224,12 +224,12 @@ void AOApplication::destruct_courtroom()
   }
 }
 
-VersionNumber AOApplication::get_server_client_version() const
+mnn::core::VersionNumber AOApplication::get_server_client_version() const
 {
   return m_server_client_version;
 }
 
-VersionStatus AOApplication::get_server_client_version_status() const
+mnn::core::VersionStatus AOApplication::get_server_client_version_status() const
 {
   return m_server_client_version_status;
 }

@@ -140,7 +140,7 @@ set(HEADERS
   src/modules/theme/legacythememanager.h
   src/theme.h
   src/utils.h
-  src/version.h
+  src/core/version.h
 )
 
 set(SOURCES
@@ -279,7 +279,7 @@ set(SOURCES
   src/text_file_functions.cpp
   src/theme.cpp
   src/utils.cpp
-  src/version.cpp
+  src/core/version.cpp
 )
 
 set(RESOURCES
