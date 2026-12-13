@@ -16,6 +16,9 @@ std::vector<CueData> CueParser::parse(const QString &tagData)
 
     int position = tagArray[0].toInt();
     QVariantList args = engine::encoding::BinaryEncoder::decodeBase64(tagArray[1]);
+    if(args.count() <= 0) {
+      continue;
+    }
 
     CueData cue;
     cue.timestamp = position;
