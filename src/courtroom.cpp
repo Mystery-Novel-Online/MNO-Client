@@ -1126,7 +1126,7 @@ void Courtroom::on_ic_message_return_pressed()
   if(network::metadata::VNServerInformation::featureSupported("tags")) {
     QStringList tags;
     if(l_emote.playOnce) {
-      tags.append(engine::system::encoding::text::EncodePacketContents({QString::number((int)CueType::PlayOnce), {}}));
+      tags.append(engine::system::encoding::text::EncodePacketContents({"0", engine::encoding::BinaryEncoder::encodeBase64({(int)CueType::PlayOnce})}));
     }
     for(MessageTag tag : ui_ic_chat_message_field->getTags()) {
       tags.append(engine::system::encoding::text::EncodePacketContents({QString::number(tag.index), tag.value}));
