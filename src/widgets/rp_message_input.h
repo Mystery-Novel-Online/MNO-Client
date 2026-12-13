@@ -72,7 +72,11 @@ protected:
               break;
 
           case CueType::FlipV:
-            output += "<flip>";
+            output += "<flipv>";
+            break;
+
+          case CueType::PlayOnce:
+            output += "<po>";
             break;
 
           case CueType::Hide:

@@ -1681,11 +1681,11 @@ void Courtroom::handle_chatmessage_2() // handles IC
 
 void Courtroom::handle_chatmessage_3()
 {
+
+  ui_vp_player_char->set_play_once(false);
   m_ProcessedTags = CueParser::parse(m_pre_chatmessage[CMMessageTags]);
 
   qDebug() << "handle_chatmessage_3";
-
-  ui_vp_player_char->set_play_once(false);
 
   if(message::pair::isActive()) {
     ui_vp_player_pair->set_play_once(false);
@@ -2351,8 +2351,13 @@ void Courtroom::next_chat_letter()
       case CueType::Flip:
         ui_vp_player_char->setMirrored(ui_vp_player_char->mirroredState() == false);
         break;
+
       case CueType::FlipV:
         ui_vp_player_char->setFlipped(ui_vp_player_char->flippedState() == false);
+        break;
+
+      case CueType::PlayOnce:
+        ui_vp_player_char->set_play_once(true);
         break;
 
 

@@ -24,7 +24,8 @@ enum class CueType
   ColorEnd,
   Blip,
   Tint,
-  FlipV
+  FlipV,
+  PlayOnce
 };
 
 struct CueData
